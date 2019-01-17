@@ -12,12 +12,42 @@ With point 2 and 3 in mind, there are 3 programming languages to consider: `Type
 
 ## About `TypeScript`
 
-`TypeScript` is used in the [OpenSlides](https://github.com/OpenSlides/OpenSlides)-Client.
+`TypeScript` is used in the [OpenSlides](https://github.com/OpenSlides/OpenSlides)-Client. As a server based application it is run with a [`NodeJS`](https://nodejs.org/en/) server.
+
+*Attributes:*
+* It is extendable with many packages from [`npm`](https://www.npmjs.com/) (relevant packages for the backend approach are available and seem to be relatively up to date with the used software)
+* `TypeScript` is a very object oriented 
+* unstrict programming language
+* Due to the `NodeJS` server it is not very hardware- or system-close
+* Due to the `NodeJS` server there is additional resource overhead
 
 ## About `Python`
 
 Python was used in the [openslides-multiinstance-backend](https://github.com/OpenSlides/openslides-multiinstance-backend/tree/stable/1.0) Version 1 and is used in the server-side of [OpenSlides](https://github.com/OpenSlides/OpenSlides).
 
+*Attributes:*
+* It is extendable from [`pip`](https://pypi.org/) (relevant packages for the backend approach seem to be a bit outdated and not fully feature complete)
+* `Python` is very object oriented
+* `Python` can be used functional
+* unstrict, imperative, reflective
+* strongly typed
+* Due to interpreting the `Python` files in runtime, it is not hardware- or system-close
+* Due to interpreting the `Python` files in runtime, there is additional resource overhead
+
 ## About `Go`
 
 Go is used to program the software used in future in the backend by [kubernetes](https://github.com/kubernetes/kubernetes), [helm](https://github.com/helm/helm), [prometheus](https://github.com/prometheus/prometheus) and others in the virtualization field that will be used.
+
+* It is extendable from [`go` packages](https://go-search.org/) (relevant packages for the backend approach seem to be really stable and up to date)
+* `go` is more procedural than object oriented
+* strict, functional and concurrent
+* statically typed
+* other then `Python` and `TypeScript`, `go` is compiled
+* due to compilation, `go`is more hardware- and system-close
+* due to compilation, `go` has a smaller resource overhead
+
+# Decision
+
+When matching the above mentioned attributes of the programming languages with the attributes the backend should have, the decision for a programming language is more of a decision between `Python` and `go`. `TypeScript` rules itself out with the big software-overhead of `NodeJS` and the missing security in many fields like strictness of the language and the deep dependency issues with `npm`. But `TypeScript` will most likely to be used in the [http://github.com/OpenSlides/openslides-multiinstance-frontend/](openslides-multiinstance-frontend).
+
+`Python` is known by more developers in the OpenSlides-Community (which is a big plus) and `go` is for most of the core developers a "Neuland". But with the attributes of those languages one has to decide, that `go` is the programming language which fits the needs for this environment in the best way possible,
